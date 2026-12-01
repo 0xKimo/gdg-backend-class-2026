@@ -1,11 +1,11 @@
-// Instructor example (shorter, LINQ style). A sample, not a real student.
+// Instructor example (shorter style: switch expressions and built-in List methods). A sample, not a real student.
 namespace ClassWall.Core.Students;
 
 public class SampleLinus : IStudent
 {
     public string Name => "Sample Linus";
     public string GitHubUsername => "SampleLinus";
-    public string Bio => "Instructor example written in a shorter LINQ style. Same results, fewer lines.";
+    public string Bio => "Instructor example in a shorter style: switch expressions and built-in List methods.";
 
     public string Greet(string visitorName) =>
         string.IsNullOrWhiteSpace(visitorName) ? "Hey you! Thanks for stopping by." : $"Hey {visitorName}! Thanks for stopping by.";
@@ -20,21 +20,64 @@ public class SampleLinus : IStudent
         _ => "F",
     };
 
-    public string FizzBuzz(int n) =>
-        string.Join(", ", Enumerable.Range(1, Math.Max(n, 0)).Select(i =>
-            i % 15 == 0 ? "FizzBuzz" : i % 3 == 0 ? "Fizz" : i % 5 == 0 ? "Buzz" : i.ToString()));
+    public string FizzBuzz(int n)
+    {
+        var items = new List<string>();
+        for (var i = 1; i <= n; i++)
+        {
+            items.Add(i % 15 == 0 ? "FizzBuzz" : i % 3 == 0 ? "Fizz" : i % 5 == 0 ? "Buzz" : i.ToString());
+        }
 
-    public int CountVowels(string text) => text.Count(c => "aeiou".Contains(char.ToLower(c)));
+        return string.Join(", ", items);
+    }
+
+    public int CountVowels(string text)
+    {
+        var count = 0;
+        foreach (var c in text.ToLower())
+        {
+            if ("aeiou".Contains(c))
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
 
     public Dictionary<string, int> WordCount(string text)
     {
-        var cleaned = new string(text.ToLower().Where(c => !char.IsPunctuation(c)).ToArray());
-        return cleaned
-            .Split((char[])null, StringSplitOptions.RemoveEmptyEntries)
-            .GroupBy(word => word)
-            .ToDictionary(group => group.Key, group => group.Count());
+        var cleaned = "";
+        foreach (var c in text.ToLower())
+        {
+            if (!char.IsPunctuation(c))
+            {
+                cleaned += c;
+            }
+        }
+
+        var counts = new Dictionary<string, int>();
+        foreach (var word in cleaned.Split((char[])null, StringSplitOptions.RemoveEmptyEntries))
+        {
+            counts.TryGetValue(word, out var soFar);
+            counts[word] = soFar + 1;
+        }
+
+        return counts;
     }
 
-    public List<int> EvenSorted(List<int> numbers) =>
-        numbers.Where(n => n % 2 == 0).OrderBy(n => n).ToList();
+    public List<int> EvenSorted(List<int> numbers)
+    {
+        var evens = new List<int>();
+        foreach (var n in numbers)
+        {
+            if (n % 2 == 0)
+            {
+                evens.Add(n);
+            }
+        }
+
+        evens.Sort();
+        return evens;
+    }
 }

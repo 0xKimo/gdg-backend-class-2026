@@ -2,14 +2,13 @@
 
   <PropertyGroup>
     <!-- Implicit usings are OFF so that "File" or "HttpClient" do not compile unless you write the using yourself
-         (the CI forbidden-API check looks for those usings). We add back only the three namespaces you need. -->
+         (the CI forbidden-API check looks for those usings). We add back only the two namespaces you need. -->
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
     <Using Include="System" />
     <Using Include="System.Collections.Generic" />
-    <Using Include="System.Linq" />
   </ItemGroup>
 
   <ItemGroup>

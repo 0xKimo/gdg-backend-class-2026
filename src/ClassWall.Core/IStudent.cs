@@ -83,10 +83,6 @@ public interface IStudent
     /// </summary>
     Dictionary<string, int> WordCount(string text);
 
-    // ------------------------------------------------------------------
-    // Session 4: LINQ
-    // ------------------------------------------------------------------
-
     /// <summary>
     /// Return only the even numbers, smallest first (ascending). Keep duplicates.
     /// Negative numbers and 0 count too (0 and -4 are even). Do not change the list you receive.

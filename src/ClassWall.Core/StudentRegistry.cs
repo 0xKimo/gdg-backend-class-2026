@@ -12,20 +12,41 @@ namespace ClassWall.Core;
 public static class StudentRegistry
 {
     /// <summary>All student classes, sorted by class name.</summary>
-    public static IReadOnlyList<Type> StudentTypes { get; } =
-        typeof(IStudent).Assembly.GetTypes()
-            .Where(t => typeof(IStudent).IsAssignableFrom(t))
-            .Where(t => t.IsClass && !t.IsAbstract && t.IsPublic)
-            .Where(t => !t.Name.StartsWith('_'))
-            .Where(t => t.GetConstructor(Type.EmptyTypes) != null)
-            .OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase)
-            .ToList();
+    public static IReadOnlyList<Type> StudentTypes { get; } = FindStudentTypes();
+
+    private static List<Type> FindStudentTypes()
+    {
+        var found = new List<Type>();
+        foreach (var type in typeof(IStudent).Assembly.GetTypes())
+        {
+            var isStudent = typeof(IStudent).IsAssignableFrom(type)
+                && type.IsClass && !type.IsAbstract && type.IsPublic
+                && !type.Name.StartsWith('_')
+                && type.GetConstructor(Type.EmptyTypes) != null;
+            if (isStudent)
+            {
+                found.Add(type);
+            }
+        }
+
+        found.Sort((a, b) => StringComparer.OrdinalIgnoreCase.Compare(a.Name, b.Name));
+        return found;
+    }
 
     /// <summary>Creates a fresh instance of a student class.</summary>
     public static IStudent Create(Type studentType) => (IStudent)Activator.CreateInstance(studentType)!;
 
     /// <summary>Creates one instance of every student.</summary>
-    public static IReadOnlyList<IStudent> CreateAll() => StudentTypes.Select(Create).ToList();
+    public static IReadOnlyList<IStudent> CreateAll()
+    {
+        var students = new List<IStudent>();
+        foreach (var type in StudentTypes)
+        {
+            students.Add(Create(type));
+        }
+
+        return students;
+    }
 
     /// <summary>The class (and file) name a GitHub username must use: hyphens become underscores,
     /// a leading digit gets a "U" in front. Compare it ignoring upper/lower case.</summary>
@@ -39,8 +60,16 @@ public static class StudentRegistry
     public static string GetSourceCode(Type studentType)
     {
         var assembly = studentType.Assembly;
-        var resourceName = assembly.GetManifestResourceNames()
-            .FirstOrDefault(n => n.Equals($"Students/{studentType.Name}.cs", StringComparison.OrdinalIgnoreCase));
+        string resourceName = null;
+        foreach (var name in assembly.GetManifestResourceNames())
+        {
+            if (name.Equals($"Students/{studentType.Name}.cs", StringComparison.OrdinalIgnoreCase))
+            {
+                resourceName = name;
+                break;
+            }
+        }
+
         if (resourceName == null)
         {
             return null;

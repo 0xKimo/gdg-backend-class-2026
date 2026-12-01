@@ -7,7 +7,7 @@
 //  3. Fill in Name, GitHubUsername and Bio (that is the first part of the lab).
 //  4. At home: replace every "throw new NotImplementedException();" with real code.
 //
-//  Already imported for you: System, System.Collections.Generic, System.Linq.
+//  Already imported for you: System, System.Collections.Generic.
 //  Not allowed: files, network, Console, threads, "while (true)" (CI will reject your PR).
 //  Classes whose name starts with "_" are ignored by the wall and by the tests: that is why
 //  this template does not appear on the wall.
@@ -53,10 +53,9 @@ public class _Template : IStudent
         throw new NotImplementedException();
     }
 
-    // ---- Session 4: LINQ -----------------------------------------------------
     public List<int> EvenSorted(List<int> numbers)
     {
-        // Hint: numbers.Where(...).OrderBy(...).ToList()
+        // Hint: make a new List<int>, foreach number add it if n % 2 == 0, then call .Sort() on your new list
         throw new NotImplementedException();
     }
 }

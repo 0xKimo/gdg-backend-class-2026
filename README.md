@@ -17,7 +17,7 @@ tests/ClassWall.Tests/         xUnit tests that run against every student
 ```
 
 - Each student implements `IStudent`: a profile (`Name`, `GitHubUsername`, `Bio`) and six small functions (`Greet`, `GradeFor`, `FizzBuzz`, `CountVowels`, `WordCount`, `EvenSorted`). The exact behavior of each function is written in the comments of `IStudent.cs`.
-- Students are found with a LINQ query over the assembly's types, so there is no shared list to edit and no merge conflicts.
+- Students are found automatically (the app looks for every class that implements `IStudent`), so there is no shared list to edit and no merge conflicts.
 - Classes whose name starts with `_` (the template) are not students. `SampleAda` and `SampleLinus` are instructor examples.
 
 ## How to contribute
