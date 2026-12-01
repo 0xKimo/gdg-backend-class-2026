@@ -40,6 +40,9 @@ jobs:
           # 1. The site lives under /<repo>/, not at the root of the domain.
           sed -i "s|<base href=\"/\" />|<base href=\"${BASE_PATH}\" />|" "$site/index.html"
           grep -q "<base href=\"${BASE_PATH}\" />" "$site/index.html"
+          # 1b. Browsers keep app.css for 10 minutes; a new ?v= per commit makes them fetch the new one.
+          sed -i "s|href=\"css/app.css\"|href=\"css/app.css?v=${GITHUB_SHA::7}\"|" "$site/index.html"
+          grep -q "css/app.css?v=" "$site/index.html"
           # 2. Pages must not run Jekyll (it hides folders that start with an underscore, like _framework).
           touch "$site/.nojekyll"
           # 3. Deep links such as /students/ada: Pages serves 404.html, which loads the same app.
