@@ -5,26 +5,81 @@
 <h1>The Class Wall</h1>
 <p class="lead">One box per student. Click a box to meet them and try their code.</p>
 
-@if (entries.Count == 0)
+@if (previews.Count == 0)
 {
     <p class="empty">No students yet. Open a pull request to be the first!</p>
 }
 else
 {
-    <div class="grid">
-        @for (var i = 0; i < entries.Count; i++)
-        {
-            var entry = entries[i];
-            <a class="box color-@(i % 4)" href="students/@Uri.EscapeDataString(entry.Username)">
-                <span class="box-name">@entry.Name</span>
-                <span class="box-user">@@@entry.Username</span>
-                <span class="box-bio">@entry.Bio</span>
-            </a>
-        }
+    <div class="search">
+        <label for="search-box">Find a student</label>
+        <input id="search-box" type="search" placeholder="Type a name or GitHub username"
+               autocomplete="off" @bind="Search" @bind:event="oninput" />
+        <p class="count" aria-live="polite">@CountText()</p>
     </div>
-    <p class="count">@entries.Count student@(entries.Count == 1 ? "" : "s") on the wall</p>
+
+    @if (visible.Count == 0)
+    {
+        <p class="empty">Nobody matches &ldquo;@Search.Trim()&rdquo;. Try a different name or username.</p>
+    }
+    else
+    {
+        <div class="grid">
+            @foreach (var (preview, index) in visible)
+            {
+                var entry = preview.Entry;
+                <a class="box color-@(index % 4)" href="students/@Uri.EscapeDataString(entry.Username)">
+                    <span class="box-name">@entry.Name</span>
+                    <span class="box-user">@@@entry.Username</span>
+                    <span class="box-bio">@entry.Bio</span>
+                    <span class="box-line" title="Greet(&quot;visitor&quot;)">@preview.Greeting</span>
+                    <span class="box-line box-mono" title="FizzBuzz(15)">@preview.FizzBuzz</span>
+                    <span class="fn-row">
+                        <span class="fn-dots">
+                            @foreach (var dot in preview.Dots)
+                            {
+                                <i class="fn-dot @dot.Status.ToString().ToLowerInvariant()" title="@dot.Name: @dot.StatusText"></i>
+                            }
+                        </span>
+                        <span class="fn-summary">@preview.Summary</span>
+                    </span>
+                </a>
+            }
+        </div>
+    }
 }
 
 @code {
-    private IReadOnlyList<WallEntry> entries = WallEntry.LoadAll();
+    // Every student's code is called ONCE, here, when the page opens. Typing in the search box only filters this list.
+    private readonly IReadOnlyList<WallPreview> previews = WallEntry.LoadAll().Select(WallPreview.Build).ToList();
+
+    private string search = "";
+
+    // The boxes that match the search. The index keeps each box's colour the same while you type.
+    private List<(WallPreview Preview, int Index)> visible = new();
+
+    private string Search
+    {
+        get => search;
+        set
+        {
+            search = value ?? "";
+            Filter();
+        }
+    }
+
+    protected override void OnInitialized() => Filter();
+
+    private void Filter() =>
+        visible = previews.Select((p, i) => (Preview: p, Index: i)).Where(x => x.Preview.Matches(search)).ToList();
+
+    private string CountText()
+    {
+        if (string.IsNullOrWhiteSpace(Search))
+        {
+            return $"{previews.Count} student{(previews.Count == 1 ? "" : "s")} on the wall";
+        }
+
+        return $"{visible.Count} of {previews.Count} student{(previews.Count == 1 ? "" : "s")}";
+    }
 }

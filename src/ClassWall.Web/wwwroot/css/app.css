@@ -61,7 +61,7 @@ h2 { margin: 2rem 0 0.75rem; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 1rem;
   margin: 1.25rem 0;
 }
@@ -85,7 +85,43 @@ h2 { margin: 2rem 0 0.75rem; }
 .color-3 { background: var(--red-soft); }
 .box-name { font-weight: 700; font-size: 1.1rem; }
 .box-user { color: var(--muted); font-size: 0.9rem; }
-.box-bio { font-size: 0.95rem; overflow-wrap: anywhere; }
+.box-bio {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.box-line {
+  font-size: 0.85rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.box-mono { font-family: Consolas, "Roboto Mono", monospace; font-size: 0.8rem; }
+.fn-row { display: flex; align-items: center; gap: 0.6rem; margin-top: auto; padding-top: 0.35rem; }
+.fn-dots { display: inline-flex; gap: 5px; }
+.fn-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); display: block; }
+.fn-dot.working { background: var(--green); }
+.fn-dot.notimplemented { background: #bdc1c6; }
+.fn-dot.crashed { background: var(--red); }
+.fn-summary { font-size: 0.8rem; color: var(--muted); }
+
+.search { display: flex; flex-direction: column; gap: 0.25rem; max-width: 420px; margin-top: 1rem; }
+.search label { font-weight: 700; font-size: 0.9rem; }
+.search input {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+.search input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+.search .count { margin: 0.1rem 0 0; font-size: 0.9rem; }
 
 .cards {
   display: grid;
