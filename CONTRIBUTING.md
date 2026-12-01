@@ -36,10 +36,9 @@ Inside the file, `GitHubUsername` must still be your real username (`"ada-l"`).
 You get **write access** to the class repo, so you can push your own branch. It takes about a minute and works by itself:
 
 1. Open the sign-up issue https://github.com/Trimbex/gdg-backend-class-2026/issues/2 (signed in to GitHub).
-2. Write a comment with the **class code** (it is on Google Classroom) and click **Comment**.
-3. Wait about a minute: a bot replies with a link. Open https://github.com/Trimbex/gdg-backend-class-2026/invitations and click **Accept**. The invitation is valid for 7 days; if it expired, comment the code again.
+2. Write the comment **`me`** and click **Comment**.
+3. An instructor sends you an invitation (usually the same day; you also get an email). Open  and click **Accept**. The invitation is valid for 7 days; if it expired, comment `me` again.
 
-The bot never edits or deletes comments. Nobody else needs to do anything for you.
 
 ### 1. Clone the class repo (once)
 
@@ -198,8 +197,7 @@ git status
 
 | What you see | What to do |
 |---|---|
-| `git push` fails with error 403 or `Permission to Trimbex/gdg-backend-class-2026.git denied to <you>` | You have not accepted the invitation yet. Open https://github.com/Trimbex/gdg-backend-class-2026/invitations and click **Accept**, then `git push -u origin feature/add-<username>` again. No invitation there? Comment the class code on the sign-up issue (step 0). |
-| The bot says the code is wrong | Check the class code on Google Classroom and comment it again (exactly as written). |
+| `git push` fails with error 403 or `Permission to Trimbex/gdg-backend-class-2026.git denied to <you>` | You have not accepted the invitation yet. Open https://github.com/Trimbex/gdg-backend-class-2026/invitations and click **Accept**, then `git push -u origin feature/add-<username>` again. No invitation there? Comment `me` on the sign-up issue (step 0) and wait for the invitation. |
 | The **Squash and merge** button is grey | Wait until **both checks** (`guards` and `build-and-test`) are green, and make sure the PR is not a draft (click **Ready for review**). |
 | `! [rejected] ... (fetch first)` when pushing | The branch on GitHub has something your computer does not. Run `git pull`, then `git push` again. |
 | You added the wrong file | `git restore --staged <file>` (it stays on your disk, just not staged). |
