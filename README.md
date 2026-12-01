@@ -60,7 +60,7 @@ The repo is a **public repository on a personal account** (`Trimbex/gdg-backend-
 4. **Ruleset on `main`:** Settings > Rules > Rulesets > New branch ruleset, target `main`, enforcement **Active**:
    - Restrict deletions; **Block force pushes**
    - **Require a pull request before merging**: required approvals **1**; dismiss stale approvals on new commits; **Require review from Code Owners** (see `.github/CODEOWNERS`: workflows, tests, web app and the contract need you; student files are unowned so a classmate's approval is enough)
-   - **Require status checks to pass**: add `guards` and `build-and-test` (they appear in the list after the first PR run), require branches to be up to date
+   - **Require status checks to pass**: add `guards` and `build-and-test` (they appear in the list after the first PR run). Leave **"Require branches to be up to date" off**: each student only changes their own file, and with it on every merge would force all other open PRs to update, re-run CI and get re-approved
    - Allow **Squash** merges only (Settings > General > Pull Requests)
    - Do not add yourself as a bypass actor if you want the same rules as students; on a personal repo the owner can always bypass, which is handy for fixes.
 5. **Actions settings:** Settings > Actions > General: *Fork pull request workflows from outside collaborators* = **Require approval for all outside collaborators**; Workflow permissions = **Read repository contents** (the workflows request what they need). Leave "Allow GitHub Actions to create and approve pull requests" **off**.
