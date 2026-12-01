@@ -1,0 +1,75 @@
+name: Merge ready PRs
+
+# Every 6 hours, merge every student pull request that is finished:
+#   - the student clicked "Ready for review" (draft PRs are never merged), and
+#   - both required checks (guards, build-and-test) are green on the PR's latest commit, and
+#   - the PR changes exactly ONE file: the student's own src/ClassWall.Core/Students/<Name>.cs
+#     (checked here through the GitHub API, not only by CI).
+# Then it starts "Deploy class wall" (merges made by a workflow do not start other workflows by themselves).
+# Run it by hand any time: Actions tab -> "Merge ready PRs" -> Run workflow.
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # 00:17, 06:17, 12:17, 18:17 UTC (GitHub may start it a few minutes late)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: merge-ready
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Merge finished student PRs
+        shell: bash
+        run: |
+          set -uo pipefail
+          folder="src/ClassWall.Core/Students"
+          merged=0; skipped=0
+
+          mapfile -t prs < <(gh pr list -R "$REPO" --base main --state open --limit 500 \
+            --json number,isDraft,headRefOid,author \
+            --jq '.[] | select(.isDraft | not) | "\(.number)\t\(.headRefOid)\t\(.author.login)"')
+          echo "Ready (non-draft) PRs: ${#prs[@]}"
+
+          for line in "${prs[@]}"; do
+            IFS=$'\t' read -r n sha author <<< "$line"
+
+            mapfile -t files < <(gh api --paginate "repos/$REPO/pulls/$n/files" --jq '.[] | "\(.status)\t\(.filename)"')
+            if [ "${#files[@]}" -ne 1 ]; then
+              echo "SKIP #$n ($author): changes ${#files[@]} files"; skipped=$((skipped+1)); continue
+            fi
+            IFS=$'\t' read -r status file <<< "${files[0]}"
+            name="$(basename "$file")"
+            if [[ "$(dirname "$file")" != "$folder" || "$name" != *.cs || "$name" == _* || "$name" == Sample* ]] \
+               || [[ "$status" != "added" && "$status" != "modified" ]]; then
+              echo "SKIP #$n ($author): '$file' ($status) is not a student file"; skipped=$((skipped+1)); continue
+            fi
+
+            checks="$(gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" --jq '
+              [.check_runs[] | select(.app.slug == "github-actions" and (.name == "guards" or .name == "build-and-test"))]
+              | group_by(.name) | map(max_by(.id)) | map("\(.name)=\(.conclusion // .status)") | sort | join(" ")')"
+            if [ "$checks" != "build-and-test=success guards=success" ]; then
+              echo "SKIP #$n ($author): checks not green yet [$checks]"; skipped=$((skipped+1)); continue
+            fi
+
+            if gh pr merge "$n" -R "$REPO" --squash --match-head-commit "$sha"; then
+              echo "MERGED #$n ($author): $file"; merged=$((merged+1))
+            else
+              echo "::warning::Could not merge #$n ($author)"; skipped=$((skipped+1))
+            fi
+          done
+
+          echo "Done: merged=$merged skipped=$skipped"
+          if [ "$merged" -gt 0 ]; then
+            gh workflow run deploy.yml -R "$REPO" --ref main && echo "Started 'Deploy class wall'."
+          fi
