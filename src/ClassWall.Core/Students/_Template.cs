@@ -4,6 +4,7 @@
 //  1. Copy it to  Students/<YourGitHubUsername>.cs   (capital first letter, hyphen -> underscore)
 //       example: username "ada-l"  ->  Students/Ada_l.cs   (digit first? put a U in front: U9lives.cs)
 //  2. Change the class name below from  _Template  to the same name as your file (without .cs).
+//       SKIP THIS AND THE BUILD FAILS ("already contains a definition for '_Template'").
 //  3. Fill in Name, GitHubUsername and Bio (that is the first part of the lab).
 //  4. At home: replace every "throw new NotImplementedException();" with real code.
 //

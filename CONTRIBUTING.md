@@ -1,7 +1,8 @@
 # How to get on the class wall
 
 You will add **one file** with **your name on it**. Follow the steps in order and copy the commands exactly.
-Everything is typed in the VS Code terminal (Terminal menu, New Terminal). `<username>` means **your own GitHub username**: do not type the `<` and `>`.
+Everything is typed in **Git Bash**: either the Git Bash app (Start menu, type `Git Bash`), or VS Code's terminal after you made Git Bash the default (`Ctrl+Shift+P` → **Select Default Profile** → **Git Bash**, then Terminal → New Terminal).
+`<username>` means **your own GitHub username**: do not type the `<` and `>`.
 
 Rules of the game:
 
@@ -19,6 +20,12 @@ Rules of the game:
 
 Rules: start with a **capital letter** (the rest can be any case), replace each `-` with `_`, and if the name starts with a digit put a `U` in front.
 Inside the file, `GitHubUsername` must still be your real username (`"ada-l"`).
+
+> ⚠️ **Two names must match: the file name AND the class name inside the file.**
+> When you copy the template, the class inside is still called `_Template`. You must rename it.
+> - Forgot to rename? **The build fails** with *"already contains a definition for '_Template'"* (now there are two classes with that name).
+> - Class name all lowercase (`class saif`)? **The build fails** too: C# warns about lowercase class names, and CI treats warnings as errors.
+> - File name and class name different (`Saif.cs` with `class Ada_l`)? The **guards** check fails and tells you the expected name.
 
 ---
 
@@ -42,7 +49,10 @@ First time with Git on this laptop? Tell Git who you are (use the email of your 
 ```
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
+git config --global core.editor "code --wait"
 ```
+
+(The last line makes Git open VS Code instead of Vim if it ever needs a message from you.)
 
 ### 2. Create your branch
 
@@ -62,12 +72,12 @@ Write down the issue number (the `#12` in the title). You need it in step 7.
 Copy `_Template.cs` to a new file named after you. Example for `ada-l` (use YOUR class name):
 
 ```
-Copy-Item src/ClassWall.Core/Students/_Template.cs src/ClassWall.Core/Students/Ada_l.cs
+cp src/ClassWall.Core/Students/_Template.cs src/ClassWall.Core/Students/Ada_l.cs
 ```
 
 Open your new file in VS Code and:
 
-1. Change `public class _Template : IStudent` to `public class Ada_l : IStudent` (your class name).
+1. **Rename the class** (do not skip this, see the warning in "Naming"): change `public class _Template : IStudent` to `public class Ada_l : IStudent` (your class name, exactly your file name without `.cs`).
 2. Fill in the three lines at the top: `Name`, `GitHubUsername`, `Bio` (140 characters at most).
 
 ```csharp
@@ -182,7 +192,10 @@ git status
 | **guards** red: "must change exactly ONE file" | Your PR contains other files. `git status`, then `git restore` them, or ask an instructor. |
 | **build-and-test** red on "Format check" | Run `dotnet format`, then commit and push the result. |
 | **build-and-test** red on "Build" | Read the error: it names the file and line. Warnings count as errors in CI. |
-| `dotnet` command not found | Close and reopen VS Code. Still failing: install the .NET SDK. |
+| Build error: *already contains a definition for '_Template'* | You copied the template but did not rename the class. Change `class _Template` to your class name (= your file name). |
+| Build error/warning *CS8981* (lowercase type name) | Start your class name (and file name) with a capital letter: `Saif`, not `saif`. |
+| `dotnet` command not found | Close and reopen VS Code / Git Bash. Still failing: install the .NET SDK. |
+| Git opened a strange editor (Vim) and you are stuck | Type `:q!` and press Enter. Then run `git config --global core.editor "code --wait"`. |
 
 Still stuck? Ask in the group chat with a screenshot of the terminal **and** the output of `git status`.
 
