@@ -7,7 +7,7 @@ Everything is typed in **Git Bash**: either the Git Bash app (Start menu, type `
 Rules of the game:
 
 - You change **only one file**: `src/ClassWall.Core/Students/<YourClassName>.cs`. Nothing else. (CI will reject anything else.)
-- You never push to `main`. You always work on your own branch and open a pull request.
+- You never touch `main`. You work on **your own copy** of the repo (a *fork*), on your own branch, and open a pull request from there.
 - Use your GitHub username for the file name (see "Naming" below).
 
 ## Naming (read once)
@@ -31,13 +31,17 @@ Inside the file, `GitHubUsername` must still be your real username (`"ada-l"`).
 
 ## Part 1: in the lab (35 minutes)
 
-### 1. Clone the repo (once)
+### 1. Fork the repo and clone your fork (once)
 
-Pick a folder for your projects (for example `Documents`), then:
+You do not edit the class repo directly. You make your **own copy** of it on GitHub (a *fork*), work on that, and then ask us to take your change (a *pull request*).
+
+1. Open https://github.com/Trimbex/gdg-backend-class-2026 (signed in to GitHub).
+2. Click **Fork** (top right), keep the name as it is, then click **Create fork**. You land on `https://github.com/<username>/gdg-backend-class-2026`: that is **your** copy.
+3. Pick a folder for your projects (for example `Documents`), then clone **your fork** (check that your username is in the address, not `Trimbex`):
 
 ```
 cd ~/Documents
-git clone https://github.com/Trimbex/gdg-backend-class-2026.git
+git clone https://github.com/<username>/gdg-backend-class-2026.git
 cd gdg-backend-class-2026
 code .
 ```
@@ -64,7 +68,7 @@ Example: `git switch -c feature/add-ada-l`. Check with `git status`: the first l
 
 ### 3. Open an issue
 
-On GitHub open https://github.com/Trimbex/gdg-backend-class-2026/issues/new/choose, choose **Add me to the class wall**, fill the form, click **Create**.
+On GitHub open https://github.com/Trimbex/gdg-backend-class-2026/issues/new/choose (the **class** repo, not your fork; anyone can open an issue there), choose **Add me to the class wall**, fill the form, click **Create**.
 Write down the issue number (the `#12` in the title). You need it in step 7.
 
 ### 4. Copy the template
@@ -116,18 +120,19 @@ git commit -m "Add Ada to the class wall"
 git push -u origin feature/add-<username>
 ```
 
-`git status` before `git add` is a habit: it must show only your file. The first push may open a browser window to sign in to GitHub: do it, no password typing in the terminal.
+`git status` before `git add` is a habit: it must show only your file. `origin` is **your fork**, so this pushes to your copy on GitHub. The first push may open a browser window to sign in to GitHub: do it, no password typing in the terminal.
 
 ### 7. Open a draft pull request
 
-1. Open the link that `git push` printed (`Create a pull request for ...`), or go to the repo page and click the yellow **Compare & pull request** button.
-2. Title: `Add <your name>`.
-3. In the description, next to **Closes #**, type your issue number: `Closes #12`. This links the PR to your issue and closes the issue when the PR is merged.
-4. Click the small arrow next to the green button and choose **Create draft pull request**, then click it.
+1. Open the link that `git push` printed (`Create a pull request for ...`), or go to **your fork** on GitHub and click **Contribute** → **Open pull request**.
+2. Check the top of the page: **base repository** must be `Trimbex/gdg-backend-class-2026` and **base** must be `main`. The right side shows your fork and your branch `feature/add-<username>`.
+3. Title: `Add <your name>`.
+4. In the description, next to **Closes #**, type your issue number: `Closes #12`. This links the PR to your issue and closes the issue when the PR is merged.
+5. Click the small arrow next to the green button and choose **Create draft pull request**, then click it.
 
 ### 8. Watch the checks
 
-On your PR page, scroll down to the checks. Expected for now:
+On your PR page, scroll down to the checks. They start **by themselves** after every push and take a minute or two (nothing to click, nothing to wait for). Expected for now:
 
 - guards: green (only your file, your username, no forbidden code)
 - build-and-test: red, because the tests for the six functions fail. That is your homework.
@@ -138,7 +143,7 @@ If **guards** is red, read its message: it says exactly what to fix (usually the
 
 ## Part 2: at home (Assignment 1)
 
-Same branch, same file. Implement the six functions one at a time. The rules for each one are written in `src/ClassWall.Core/IStudent.cs` (open it and read the comments) and the instructor samples `SampleAda.cs` and `SampleLinus.cs` show finished code.
+Same branch, same file, same fork. Implement the six functions one at a time. The rules for each one are written in `src/ClassWall.Core/IStudent.cs` (open it and read the comments) and the instructor samples `SampleAda.cs` and `SampleLinus.cs` show finished code.
 
 Loop for each function:
 
@@ -155,21 +160,21 @@ git commit -m "Implement GradeFor"
 git push
 ```
 
-(Use your own file name. After the first push, plain `git push` is enough.)
+(Use your own file name. After the first push, plain `git push` is enough.) Push as often as you like: your PR updates by itself.
+
+The checks run again by themselves after every push (a minute or two), and `dotnet test` on your computer tells you the same thing sooner.
 
 Do not use files, the network, `Console`, threads or `while (true)`: your code runs in other people's browsers, and CI rejects it.
 
-When **all checks are green**:
+When **all your tests pass on your computer** (`dotnet test` and `dotnet format --verify-no-changes`):
 
 1. On your PR page click **Ready for review**.
-2. Ask a classmate or an instructor for a review (right side, **Reviewers**).
-3. Do the review below for **one classmate's PR** too: that is part of the assignment.
-4. When your PR has 1 approval and green checks, click **Squash and merge**, then **Confirm**, then **Delete branch**.
-5. Wait about 2 minutes: your box is on the wall (link in the README).
+2. Do the review below for **one classmate's PR**: that is part of the assignment. Your approval counts for the assignment even though only an instructor's approval unlocks the merge.
+3. **An instructor merges your PR** (you cannot, and that is on purpose). When it is merged, wait about 2 minutes: your box is on the wall (link in the README).
 
 ### Review a classmate's PR
 
-1. Open the **Pull requests** tab and pick a PR that is **Ready for review** and has no approval yet.
+1. Open the **Pull requests** tab of the class repo (https://github.com/Trimbex/gdg-backend-class-2026/pulls) and pick a PR that is **Ready for review** and has no approval yet.
 2. Click **Files changed**. Read their code. Hover on a line, click the blue **+**, and write a comment: specific and kind ("this loop could use `foreach`, want to try?"). Ask questions; do not just say "wrong".
 3. Click **Review changes** (top right), write one sentence, choose **Approve** (or **Request changes** if something is broken), then **Submit review**.
 
@@ -185,6 +190,7 @@ git status
 
 | What you see | What to do |
 |---|---|
+| `git push` fails: `Permission to Trimbex/... denied to <you>` or error 403 | You cloned the **original** repo instead of your fork. Point Git at your fork: `git remote set-url origin https://github.com/<username>/gdg-backend-class-2026.git`, then `git push -u origin feature/add-<username>` again. |
 | `! [rejected] ... (fetch first)` when pushing | Someone (or GitHub) changed the branch. Run `git pull`, then `git push` again. |
 | You added the wrong file | `git restore --staged <file>` (it stays on your disk, just not staged). |
 | You changed a file and want the old version back | `git restore <file>` (this throws your edits away, be sure). |
@@ -198,7 +204,3 @@ git status
 | Git opened a strange editor (Vim) and you are stuck | Type `:q!` and press Enter. Then run `git config --global core.editor "code --wait"`. |
 
 Still stuck? Ask in the group chat with a screenshot of the terminal **and** the output of `git status`.
-
-## For visitors who are not in the class
-
-Fork the repo, make your change on a branch, open a pull request from your fork. An instructor has to approve the first CI run.
