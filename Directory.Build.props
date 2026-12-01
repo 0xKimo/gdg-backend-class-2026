@@ -1,0 +1,12 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Nullable warnings are switched off on purpose: nullable reference types are not part of the course yet. -->
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <!-- Package-vulnerability notices must not break the build for students. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+  </PropertyGroup>
+
+</Project>

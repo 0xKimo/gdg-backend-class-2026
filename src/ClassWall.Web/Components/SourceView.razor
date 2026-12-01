@@ -1,0 +1,31 @@
+@inject IJSRuntime Js
+
+<pre class="source"><code class="language-csharp" @ref="codeElement">@Code</code></pre>
+
+@code {
+    [Parameter, EditorRequired] public string Code { get; set; }
+
+    private ElementReference codeElement;
+    private bool highlighted;
+
+    // After highlight.js rewrites the <code> element, Blazor must not touch it again.
+    protected override bool ShouldRender() => !highlighted;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            await Js.InvokeVoidAsync("hljs.highlightElement", codeElement);
+            highlighted = true;
+        }
+        catch (Exception)
+        {
+            // The highlighter comes from a CDN. If it is not available the code is simply shown without colors.
+        }
+    }
+}

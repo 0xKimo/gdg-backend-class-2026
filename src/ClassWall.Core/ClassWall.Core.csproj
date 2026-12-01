@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Implicit usings are OFF so that "File" or "HttpClient" do not compile unless you write the using yourself
+         (the CI forbidden-API check looks for those usings). We add back only the three namespaces you need. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.Linq" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Every student file is also embedded as a resource, so the web page can show the source code. -->
+    <EmbeddedResource Include="Students\*.cs" Exclude="Students\_*.cs" LogicalName="Students/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,42 @@
+<div class="card">
+    <h3>@Spec.Name</h3>
+    <code class="signature">@Spec.Signature</code>
+
+    <label>
+        Input
+        <input type="text" @bind="input" @bind:event="oninput" @onkeydown="OnKey"
+               inputmode="@(Spec.Kind == InputKind.Text ? "text" : "numeric")" />
+    </label>
+    <button type="button" @onclick="Execute">Run</button>
+
+    @if (ran)
+    {
+        <div class="output @(ok ? "ok" : "error")">@output</div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public FunctionSpec Spec { get; set; }
+    [Parameter, EditorRequired] public IStudent Student { get; set; }
+
+    private string input;
+    private string output;
+    private bool ok;
+    private bool ran;
+
+    protected override void OnInitialized() => input = Spec.DefaultInput;
+
+    private void OnKey(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            Execute();
+        }
+    }
+
+    private void Execute()
+    {
+        (ok, output) = Spec.Run(Student, input);
+        ran = true;
+    }
+}

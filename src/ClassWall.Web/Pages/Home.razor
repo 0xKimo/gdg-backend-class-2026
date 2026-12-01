@@ -1,0 +1,30 @@
+@page "/"
+
+<PageTitle>GDG Class Wall</PageTitle>
+
+<h1>The Class Wall</h1>
+<p class="lead">One box per student. Click a box to meet them and try their code.</p>
+
+@if (entries.Count == 0)
+{
+    <p class="empty">No students yet. Open a pull request to be the first!</p>
+}
+else
+{
+    <div class="grid">
+        @for (var i = 0; i < entries.Count; i++)
+        {
+            var entry = entries[i];
+            <a class="box color-@(i % 4)" href="students/@Uri.EscapeDataString(entry.Username)">
+                <span class="box-name">@entry.Name</span>
+                <span class="box-user">@@@entry.Username</span>
+                <span class="box-bio">@entry.Bio</span>
+            </a>
+        }
+    </div>
+    <p class="count">@entries.Count student@(entries.Count == 1 ? "" : "s") on the wall</p>
+}
+
+@code {
+    private IReadOnlyList<WallEntry> entries = WallEntry.LoadAll();
+}

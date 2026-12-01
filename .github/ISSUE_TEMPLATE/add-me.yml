@@ -1,0 +1,34 @@
+name: Add me to the class wall
+description: Open this issue first. Your pull request will say "Closes #<this issue number>".
+title: "Add <your GitHub username>"
+labels: ["add-me"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to the class wall! Fill in this short form, then follow `CONTRIBUTING.md` to create your file.
+  - type: input
+    id: username
+    attributes:
+      label: Your GitHub username
+      description: Exactly as on GitHub. Your file will be named after it.
+      placeholder: ada-l
+    validations:
+      required: true
+  - type: input
+    id: display-name
+    attributes:
+      label: Your display name
+      description: Shown on your box on the wall (at most 50 characters).
+      placeholder: Ada Lovelace
+    validations:
+      required: true
+  - type: checkboxes
+    id: promise
+    attributes:
+      label: Before you start
+      options:
+        - label: I will change only my own file in src/ClassWall.Core/Students/
+          required: true
+        - label: I will keep my bio friendly (the whole class and the internet can read it)
+          required: true

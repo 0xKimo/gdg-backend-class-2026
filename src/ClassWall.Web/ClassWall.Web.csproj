@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <RootNamespace>ClassWall.Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.5" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClassWall.Core\ClassWall.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- IMPORTANT: the wall finds students with reflection (StudentRegistry). Without this line the trimmer
+         could remove "unused" student classes from the published site and the wall would be empty. -->
+    <TrimmerRootAssembly Include="ClassWall.Core" />
+  </ItemGroup>
+
+</Project>

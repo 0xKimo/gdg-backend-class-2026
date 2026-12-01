@@ -1,0 +1,61 @@
+name: Deploy class wall
+
+# Every merge into main rebuilds the wall and publishes it to GitHub Pages.
+# One-time setting: Settings -> Pages -> Source = "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Must match the repository name: https://<owner>.github.io/<repo>/
+  BASE_PATH: /gdg-backend-class-2026/
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Test before publishing
+        run: dotnet test ClassWall.slnx
+      - name: Publish the Blazor WebAssembly site
+        run: dotnet publish src/ClassWall.Web/ClassWall.Web.csproj -c Release -o publish
+      - name: Prepare for GitHub Pages
+        run: |
+          set -euo pipefail
+          site=publish/wwwroot
+          # 1. The site lives under /<repo>/, not at the root of the domain.
+          sed -i "s|<base href=\"/\" />|<base href=\"${BASE_PATH}\" />|" "$site/index.html"
+          grep -q "<base href=\"${BASE_PATH}\" />" "$site/index.html"
+          # 2. Pages must not run Jekyll (it hides folders that start with an underscore, like _framework).
+          touch "$site/.nojekyll"
+          # 3. Deep links such as /students/ada: Pages serves 404.html, which loads the same app.
+          cp "$site/index.html" "$site/404.html"
+          # 4. Pages compresses files itself; the pre-compressed copies would only be stale after step 1.
+          find "$site" -name '*.br' -delete -o -name '*.gz' -delete
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publish/wwwroot
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

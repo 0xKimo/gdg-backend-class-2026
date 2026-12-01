@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ClassWall.Core/ClassWall.Core.csproj" />
+    <Project Path="src/ClassWall.Web/ClassWall.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ClassWall.Tests/ClassWall.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,11 @@
+# Instructors own everything except the student folder.
+# In the main-branch ruleset, turn on "Require review from Code Owners": changes to workflows,
+# tests, the web app and the contract then need an instructor, while a student file only needs
+# one approval from anybody with write access (a classmate is fine).
+*                                  @Trimbex
+
+# Students/ is deliberately left without an owner: the later, more specific rule wins and has no owner.
+/src/ClassWall.Core/Students/
+# ...but the template and the instructor samples stay protected:
+/src/ClassWall.Core/Students/_Template.cs     @Trimbex
+/src/ClassWall.Core/Students/Sample*.cs        @Trimbex

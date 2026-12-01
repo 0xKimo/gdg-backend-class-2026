@@ -1,0 +1,47 @@
+@page "/students/{Username}"
+
+@if (entry == null)
+{
+    <PageTitle>Student not found</PageTitle>
+    <h1>Student not found</h1>
+    <p>There is nobody called <strong>@Username</strong> on the wall (yet). <a href="">Back to the wall</a></p>
+}
+else
+{
+    <PageTitle>@entry.Name &middot; GDG Class Wall</PageTitle>
+    <p><a href="">&larr; Back to the wall</a></p>
+    <h1>@entry.Name</h1>
+    <p class="box-user">@@@entry.Username &middot; <a href="https://github.com/@entry.Username" target="_blank" rel="noopener">GitHub profile</a></p>
+    <p class="lead">@entry.Bio</p>
+
+    <h2>Try the functions</h2>
+    <div class="cards">
+        @foreach (var spec in FunctionSpec.All)
+        {
+            <FunctionCard @key="@(entry.Username + spec.Name)" Spec="spec" Student="entry.Student" />
+        }
+    </div>
+
+    <h2>Source code</h2>
+    @if (source == null)
+    {
+        <p>The source code could not be found.</p>
+    }
+    else
+    {
+        <SourceView @key="entry.Username" Code="@source" />
+    }
+}
+
+@code {
+    [Parameter] public string Username { get; set; }
+
+    private WallEntry entry;
+    private string source;
+
+    protected override void OnParametersSet()
+    {
+        entry = WallEntry.Find(Username);
+        source = entry == null ? null : StudentRegistry.GetSourceCode(entry.Type);
+    }
+}
