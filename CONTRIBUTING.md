@@ -62,12 +62,7 @@ Example: `git switch -c feature/add-ada-l`. Check with `git branch`: the `*` mar
 
 Same fork, same branch. Open the project in VS Code with `code .` (from the `gdg-backend-class-2026` folder) and use the terminal inside VS Code: it starts in the right folder.
 
-### 1. Open an issue
-
-On GitHub open https://github.com/Trimbex/gdg-backend-class-2026/issues/new/choose (the **class** repo, not your fork; anyone can open an issue there), choose **Add me to the class wall**, fill the form, click **Create**.
-Write down the issue number (the `#12` in the title). You need it in step 7.
-
-### 2. Naming (read once)
+### 1. Naming (read once)
 
 | Your GitHub username | Class name = file name | File |
 |---|---|---|
@@ -84,7 +79,7 @@ Inside the file, `GitHubUsername` must still be your real username (`"ada-l"`).
 > - Class name all lowercase (`class saif`)? **The build fails** too: C# warns about lowercase class names, and CI treats warnings as errors.
 > - File name and class name different (`Saif.cs` with `class Ada_l`)? The **guards** check fails and tells you the expected name.
 
-### 3. Copy the template
+### 2. Copy the template
 
 Copy `_Template.cs` to a new file named after you. Example for `ada-l` (use YOUR class name):
 
@@ -103,7 +98,7 @@ public string GitHubUsername => "ada-l";
 public string Bio => "I love numbers and I am learning C#.";
 ```
 
-### 4. Implement the six functions
+### 3. Implement the six functions
 
 Implement the six functions one at a time. The rules for each one are written in `src/ClassWall.Core/IStudent.cs` (open it and read the comments) and the instructor samples `SampleAda.cs` and `SampleLinus.cs` show finished code.
 
@@ -117,7 +112,7 @@ Fix, test again. The profile tests (Name, Bio, GitHubUsername) should pass from 
 
 Do not use files, the network, `Console`, threads or `while (true)`: your code runs in other people's browsers, and CI rejects it.
 
-### 5. See your page on your computer
+### 4. See your page on your computer
 
 ```
 dotnet run --project src/ClassWall.Web
@@ -134,7 +129,7 @@ dotnet format
 
 `dotnet format` tidies your spacing automatically. Run it before every commit.
 
-### 6. Commit and push
+### 5. Commit and push
 
 ```
 git status
@@ -147,15 +142,15 @@ git push -u origin feature/add-<username>
 
 Push as often as you like, for example after each function: your PR updates by itself.
 
-### 7. Open a draft pull request
+### 6. Open a draft pull request
 
 1. Open **your fork** on GitHub and click **Compare & pull request** (the yellow banner), or open the link that `git push` printed (`Create a pull request for ...`).
 2. Check the top of the page: **base repository** must be `Trimbex/gdg-backend-class-2026` and **base** must be `main`. The right side shows your fork and your branch `feature/add-<username>`.
 3. Title: `Add <your name>`.
-4. In the description, next to **Closes #**, type your issue number: `Closes #12`. This links the PR to your issue and closes the issue when the PR is merged.
+4. In the description, write one or two sentences about your page (what you built, anything you are proud of).
 5. Click the small arrow next to the green button and choose **Create draft pull request**, then click it.
 
-### 8. Watch the checks
+### 7. Watch the checks
 
 On your PR page, scroll down to the checks. They start **by themselves** after every push and take a minute or two (nothing to click, nothing to wait for). `dotnet test` on your computer tells you the same thing sooner. You need **both green**:
 
@@ -164,7 +159,7 @@ On your PR page, scroll down to the checks. They start **by themselves** after e
 
 If a check is red, read its message: it says exactly what to fix (see the table at the end). Fix it, commit, `git push`, and keep pushing until both are green.
 
-### 9. Click Ready for review
+### 8. Click Ready for review
 
 When **all your tests pass on your computer** (`dotnet test` and `dotnet format --verify-no-changes`), push, and then tell us you are done:
 

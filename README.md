@@ -83,7 +83,7 @@ The repo is a **public repository on a personal account** (`Trimbex/gdg-backend-
    - Workflow permissions = **Read repository contents** (each workflow requests what it needs: `merge-ready.yml` asks for `contents`, `pull-requests` and `actions` write).
    - Fork pull request workflows: no approval click is needed for `pr.yml`, because it runs from `main` with `pull_request_target`. Leave "Allow GitHub Actions to create and approve pull requests" **off**.
 6. **Repository variable (optional):** Settings > Secrets and variables > Actions > Variables > `INSTRUCTORS` = comma-separated GitHub usernames of TAs (exempt from student guards).
-7. **Labels / issue template:** the `add-me` label is created automatically on first use; nothing else to set. Students open their own issue with the **Add me to the class wall** form; anyone can open issues in a public repo.
+7. **Issues:** not used by students (no issue needed to contribute).
 
 ### Security notes
 
