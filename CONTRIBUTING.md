@@ -7,7 +7,7 @@ Everything is typed in **Git Bash**: either the Git Bash app (Start menu, type `
 Rules of the game:
 
 - You change **only one file**: `src/ClassWall.Core/Students/<YourClassName>.cs`. Nothing else. (CI will reject anything else.)
-- You never touch `main`. You work on **your own copy** of the repo (a *fork*), on your own branch, and open a pull request from there.
+- You never touch `main`. You work on **your own branch** of the class repo and open a pull request from it.
 - Use your GitHub username for the file name (see "Naming" below).
 
 ## Naming (read once)
@@ -31,17 +31,23 @@ Inside the file, `GitHubUsername` must still be your real username (`"ada-l"`).
 
 ## Part 1: in the lab (35 minutes)
 
-### 1. Fork the repo and clone your fork (once)
+### 0. Join the repo (once)
 
-You do not edit the class repo directly. You make your **own copy** of it on GitHub (a *fork*), work on that, and then ask us to take your change (a *pull request*).
+You get **write access** to the class repo, so you can push your own branch. It takes about a minute and works by itself:
 
-1. Open https://github.com/Trimbex/gdg-backend-class-2026 (signed in to GitHub).
-2. Click **Fork** (top right), keep the name as it is, then click **Create fork**. You land on `https://github.com/<username>/gdg-backend-class-2026`: that is **your** copy.
-3. Pick a folder for your projects (for example `Documents`), then clone **your fork** (check that your username is in the address, not `Trimbex`):
+1. Open the sign-up issue https://github.com/Trimbex/gdg-backend-class-2026/issues/2 (signed in to GitHub).
+2. Write a comment with the **class code** (it is on Google Classroom) and click **Comment**.
+3. Wait about a minute: a bot replies with a link. Open https://github.com/Trimbex/gdg-backend-class-2026/invitations and click **Accept**. The invitation is valid for 7 days; if it expired, comment the code again.
+
+The bot never edits or deletes comments. Nobody else needs to do anything for you.
+
+### 1. Clone the class repo (once)
+
+Pick a folder for your projects (for example `Documents`), then clone the **class repo**:
 
 ```
 cd ~/Documents
-git clone https://github.com/<username>/gdg-backend-class-2026.git
+git clone https://github.com/Trimbex/gdg-backend-class-2026.git
 cd gdg-backend-class-2026
 code .
 ```
@@ -68,7 +74,7 @@ Example: `git switch -c feature/add-ada-l`. Check with `git status`: the first l
 
 ### 3. Open an issue
 
-On GitHub open https://github.com/Trimbex/gdg-backend-class-2026/issues/new/choose (the **class** repo, not your fork; anyone can open an issue there), choose **Add me to the class wall**, fill the form, click **Create**.
+On GitHub open https://github.com/Trimbex/gdg-backend-class-2026/issues/new/choose (the class repo), choose **Add me to the class wall**, fill the form, click **Create**. (This is your own issue; the sign-up issue from step 0 is only for joining.)
 Write down the issue number (the `#12` in the title). You need it in step 7.
 
 ### 4. Copy the template
@@ -120,12 +126,12 @@ git commit -m "Add Ada to the class wall"
 git push -u origin feature/add-<username>
 ```
 
-`git status` before `git add` is a habit: it must show only your file. `origin` is **your fork**, so this pushes to your copy on GitHub. The first push may open a browser window to sign in to GitHub: do it, no password typing in the terminal.
+`git status` before `git add` is a habit: it must show only your file. This pushes your branch to the class repo on GitHub (it works only after you accepted the invitation in step 0). The first push may open a browser window to sign in to GitHub: do it, no password typing in the terminal.
 
 ### 7. Open a draft pull request
 
-1. Open the link that `git push` printed (`Create a pull request for ...`), or go to **your fork** on GitHub and click **Contribute** → **Open pull request**.
-2. Check the top of the page: **base repository** must be `Trimbex/gdg-backend-class-2026` and **base** must be `main`. The right side shows your fork and your branch `feature/add-<username>`.
+1. Open the link that `git push` printed (`Create a pull request for ...`), or go to https://github.com/Trimbex/gdg-backend-class-2026/pulls and click **New pull request**, then pick your branch.
+2. Check the top of the page: **base** must be `main` and **compare** must be your branch `feature/add-<username>`.
 3. Title: `Add <your name>`.
 4. In the description, next to **Closes #**, type your issue number: `Closes #12`. This links the PR to your issue and closes the issue when the PR is merged.
 5. Click the small arrow next to the green button and choose **Create draft pull request**, then click it.
@@ -143,7 +149,7 @@ If **guards** is red, read its message: it says exactly what to fix (usually the
 
 ## Part 2: at home (Assignment 1)
 
-Same branch, same file, same fork. Implement the six functions one at a time. The rules for each one are written in `src/ClassWall.Core/IStudent.cs` (open it and read the comments) and the instructor samples `SampleAda.cs` and `SampleLinus.cs` show finished code.
+Same branch, same file. Implement the six functions one at a time. The rules for each one are written in `src/ClassWall.Core/IStudent.cs` (open it and read the comments) and the instructor samples `SampleAda.cs` and `SampleLinus.cs` show finished code.
 
 Loop for each function:
 
@@ -166,17 +172,19 @@ The checks run again by themselves after every push (a minute or two), and `dotn
 
 Do not use files, the network, `Console`, threads or `while (true)`: your code runs in other people's browsers, and CI rejects it.
 
-When **all your tests pass on your computer** (`dotnet test` and `dotnet format --verify-no-changes`):
+When **all your tests pass on your computer** (`dotnet test` and `dotnet format --verify-no-changes`), push, and then merge your own PR:
 
-1. On your PR page click **Ready for review**.
-2. Do the review below for **one classmate's PR**: that is part of the assignment. Your approval counts for the assignment even though only an instructor's approval unlocks the merge.
-3. **An instructor merges your PR** (you cannot, and that is on purpose). When it is merged, wait about 2 minutes: your box is on the wall (link in the README).
+1. On your PR page wait until **both checks are green**: `guards` and `build-and-test`. (They start by themselves after every push.)
+2. Click **Ready for review** (a draft PR cannot be merged).
+3. No approval is needed. Click **Squash and merge**, then **Confirm squash and merge**. You merge it yourself (your branch is deleted automatically afterwards).
+4. Wait about 2 minutes: your box is on the wall (link in the README).
+5. Do the review below for **one classmate's PR**: that is part of the assignment. It does not block your merge.
 
 ### Review a classmate's PR
 
-1. Open the **Pull requests** tab of the class repo (https://github.com/Trimbex/gdg-backend-class-2026/pulls) and pick a PR that is **Ready for review** and has no approval yet.
+1. Open the **Pull requests** tab of the class repo (https://github.com/Trimbex/gdg-backend-class-2026/pulls) and pick a PR that is **Ready for review** and has no review yet.
 2. Click **Files changed**. Read their code. Hover on a line, click the blue **+**, and write a comment: specific and kind ("this loop could use `foreach`, want to try?"). Ask questions; do not just say "wrong".
-3. Click **Review changes** (top right), write one sentence, choose **Approve** (or **Request changes** if something is broken), then **Submit review**.
+3. Click **Review changes** (top right), write one sentence, choose **Comment** (or **Approve** if it is all good), then **Submit review**.
 
 ---
 
@@ -190,8 +198,10 @@ git status
 
 | What you see | What to do |
 |---|---|
-| `git push` fails: `Permission to Trimbex/... denied to <you>` or error 403 | You cloned the **original** repo instead of your fork. Point Git at your fork: `git remote set-url origin https://github.com/<username>/gdg-backend-class-2026.git`, then `git push -u origin feature/add-<username>` again. |
-| `! [rejected] ... (fetch first)` when pushing | Someone (or GitHub) changed the branch. Run `git pull`, then `git push` again. |
+| `git push` fails with error 403 or `Permission to Trimbex/gdg-backend-class-2026.git denied to <you>` | You have not accepted the invitation yet. Open https://github.com/Trimbex/gdg-backend-class-2026/invitations and click **Accept**, then `git push -u origin feature/add-<username>` again. No invitation there? Comment the class code on the sign-up issue (step 0). |
+| The bot says the code is wrong | Check the class code on Google Classroom and comment it again (exactly as written). |
+| The **Squash and merge** button is grey | Wait until **both checks** (`guards` and `build-and-test`) are green, and make sure the PR is not a draft (click **Ready for review**). |
+| `! [rejected] ... (fetch first)` when pushing | The branch on GitHub has something your computer does not. Run `git pull`, then `git push` again. |
 | You added the wrong file | `git restore --staged <file>` (it stays on your disk, just not staged). |
 | You changed a file and want the old version back | `git restore <file>` (this throws your edits away, be sure). |
 | Typo in your last commit message (not pushed yet) | `git commit --amend -m "Better message"` |
