@@ -1,6 +1,10 @@
-# How to get on the class wall
+# How to get on the class wall (Assignment 1)
 
-You will add **one file** with **your name on it**. Follow the steps in order and copy the commands exactly.
+You will add **one file** with **your name on it** and implement six small functions. Follow the steps in order and copy the commands exactly. The flow:
+
+- **Part 1: Set up (fork, clone, branch).** Make your own copy of the class repo and a branch to work on.
+- **Part 2: Your code.** Add your file, implement the functions, open a pull request, and get merged onto the class wall.
+
 Everything is typed in **Git Bash**: either the Git Bash app (Start menu, type `Git Bash`), or VS Code's terminal after you made Git Bash the default (`Ctrl+Shift+P` → **Select Default Profile** → **Git Bash**, then Terminal → New Terminal).
 `<username>` means **your own GitHub username**: do not type the `<` and `>`.
 
@@ -8,9 +12,62 @@ Rules of the game:
 
 - You change **only one file**: `src/ClassWall.Core/Students/<YourClassName>.cs`. Nothing else. (CI will reject anything else.)
 - You never touch `main`. You work on **your own copy** of the repo (a *fork*), on your own branch, and open a pull request from there.
-- Use your GitHub username for the file name (see "Naming" below).
+- Use your GitHub username for the file name (see "Naming" in Part 2).
 
-## Naming (read once)
+---
+
+## Part 1: Set up (fork, clone, branch)
+
+There is nothing to sign up for. You do not edit the class repo directly: you make your **own copy** of it on GitHub (a *fork*), work on that, and then ask us to take your change (a *pull request*). This is how open-source projects work.
+
+### 1. Fork the repo
+
+1. Open https://github.com/Trimbex/gdg-backend-class-2026 (signed in to GitHub).
+2. Click **Fork** (top right), keep the name as it is, then click **Create fork**. You land on `https://github.com/<username>/gdg-backend-class-2026`: that is **your** copy.
+
+### 2. Clone your fork (once)
+
+Open Git Bash, pick a folder for your projects (for example `Documents`), then clone **your fork** (check that your username is in the address, not `Trimbex`):
+
+```
+cd ~/Documents
+git clone https://github.com/<username>/gdg-backend-class-2026.git
+cd gdg-backend-class-2026
+git status
+```
+
+`git status` says `On branch main` and `nothing to commit, working tree clean`: you are in the right place.
+
+First time with Git on this laptop? Tell Git who you are (use the email of your GitHub account):
+
+```
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global core.editor "code --wait"
+```
+
+(The last line makes Git open VS Code instead of Vim if it ever needs a message from you.)
+
+### 3. Create your branch
+
+```
+git switch -c feature/add-<username>
+```
+
+Example: `git switch -c feature/add-ada-l`. Check with `git branch`: the `*` marks the branch you are on, `feature/add-ada-l`. (`git status` says `On branch feature/add-ada-l`.)
+
+---
+
+## Part 2: Your code
+
+Same fork, same branch. Open the project in VS Code with `code .` (from the `gdg-backend-class-2026` folder) and use the terminal inside VS Code: it starts in the right folder.
+
+### 1. Open an issue
+
+On GitHub open https://github.com/Trimbex/gdg-backend-class-2026/issues/new/choose (the **class** repo, not your fork; anyone can open an issue there), choose **Add me to the class wall**, fill the form, click **Create**.
+Write down the issue number (the `#12` in the title). You need it in step 7.
+
+### 2. Naming (read once)
 
 | Your GitHub username | Class name = file name | File |
 |---|---|---|
@@ -27,51 +84,7 @@ Inside the file, `GitHubUsername` must still be your real username (`"ada-l"`).
 > - Class name all lowercase (`class saif`)? **The build fails** too: C# warns about lowercase class names, and CI treats warnings as errors.
 > - File name and class name different (`Saif.cs` with `class Ada_l`)? The **guards** check fails and tells you the expected name.
 
----
-
-## Part 1: in the lab (35 minutes)
-
-### 1. Fork the repo and clone your fork (once)
-
-There is nothing to sign up for. You do not edit the class repo directly: you make your **own copy** of it on GitHub (a *fork*), work on that, and then ask us to take your change (a *pull request*). This is how open-source projects work.
-
-1. Open https://github.com/Trimbex/gdg-backend-class-2026 (signed in to GitHub).
-2. Click **Fork** (top right), keep the name as it is, then click **Create fork**. You land on `https://github.com/<username>/gdg-backend-class-2026`: that is **your** copy.
-3. Pick a folder for your projects (for example `Documents`), then clone **your fork** (check that your username is in the address, not `Trimbex`):
-
-```
-cd ~/Documents
-git clone https://github.com/<username>/gdg-backend-class-2026.git
-cd gdg-backend-class-2026
-code .
-```
-
-`code .` opens the project in VS Code. Open a new terminal inside VS Code (Terminal menu, New Terminal): it starts in the right folder.
-
-First time with Git on this laptop? Tell Git who you are (use the email of your GitHub account):
-
-```
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-git config --global core.editor "code --wait"
-```
-
-(The last line makes Git open VS Code instead of Vim if it ever needs a message from you.)
-
-### 2. Create your branch
-
-```
-git switch -c feature/add-<username>
-```
-
-Example: `git switch -c feature/add-ada-l`. Check with `git status`: the first line says `On branch feature/add-ada-l`.
-
-### 3. Open an issue
-
-On GitHub open https://github.com/Trimbex/gdg-backend-class-2026/issues/new/choose (the **class** repo, not your fork; anyone can open an issue there), choose **Add me to the class wall**, fill the form, click **Create**.
-Write down the issue number (the `#12` in the title). You need it in step 7.
-
-### 4. Copy the template
+### 3. Copy the template
 
 Copy `_Template.cs` to a new file named after you. Example for `ada-l` (use YOUR class name):
 
@@ -90,7 +103,19 @@ public string GitHubUsername => "ada-l";
 public string Bio => "I love numbers and I am learning C#.";
 ```
 
-Leave the six functions alone for now: that is your homework.
+### 4. Implement the six functions
+
+Implement the six functions one at a time. The rules for each one are written in `src/ClassWall.Core/IStudent.cs` (open it and read the comments) and the instructor samples `SampleAda.cs` and `SampleLinus.cs` show finished code.
+
+Loop for each function:
+
+```
+dotnet test
+```
+
+Fix, test again. The profile tests (Name, Bio, GitHubUsername) should pass from the start; the function tests are red until you implement the functions.
+
+Do not use files, the network, `Console`, threads or `while (true)`: your code runs in other people's browsers, and CI rejects it.
 
 ### 5. See your page on your computer
 
@@ -98,8 +123,7 @@ Leave the six functions alone for now: that is your homework.
 dotnet run --project src/ClassWall.Web
 ```
 
-Your browser opens http://localhost:5216: you should see your box on the wall. Click it. The function cards show "Not implemented yet": correct, for now.
-Stop the server with `Ctrl+C` in the terminal.
+Your browser opens http://localhost:5216: you should see your box on the wall. Click it and try your functions. Stop the server with `Ctrl+C` in the terminal.
 
 Run the tests and the formatter:
 
@@ -108,7 +132,6 @@ dotnet test
 dotnet format
 ```
 
-The profile tests (Name, Bio, GitHubUsername) should pass and the function tests should fail. That red is expected.
 `dotnet format` tidies your spacing automatically. Run it before every commit.
 
 ### 6. Commit and push
@@ -120,7 +143,9 @@ git commit -m "Add Ada to the class wall"
 git push -u origin feature/add-<username>
 ```
 
-`git status` before `git add` is a habit: it must show only your file. `origin` is **your fork**, so this pushes to your copy on GitHub. The first push may open a browser window to sign in to GitHub: do it, no password typing in the terminal.
+(Use your own file name.) `git status` before `git add` is a habit: it must show only your file. `origin` is **your fork**, so this pushes to your copy on GitHub. The first push may open a browser window to sign in to GitHub: do it, no password typing in the terminal. After the first push, plain `git push` is enough.
+
+Push as often as you like, for example after each function: your PR updates by itself.
 
 ### 7. Open a draft pull request
 
@@ -132,39 +157,14 @@ git push -u origin feature/add-<username>
 
 ### 8. Watch the checks
 
-On your PR page, scroll down to the checks. They start **by themselves** after every push and take a minute or two (nothing to click, nothing to wait for). Expected for now:
+On your PR page, scroll down to the checks. They start **by themselves** after every push and take a minute or two (nothing to click, nothing to wait for). `dotnet test` on your computer tells you the same thing sooner. You need **both green**:
 
-- guards: green (only your file, your username, no forbidden code)
-- build-and-test: red, because the tests for the six functions fail. That is your homework.
+- guards: only your file, your username, no forbidden code
+- build-and-test: build, format check and all the tests
 
-If **guards** is red, read its message: it says exactly what to fix (usually the file name or the username).
+If a check is red, read its message: it says exactly what to fix (see the table at the end). Fix it, commit, `git push`, and keep pushing until both are green.
 
----
-
-## Part 2: at home (Assignment 1)
-
-Same branch, same file, same fork. Implement the six functions one at a time. The rules for each one are written in `src/ClassWall.Core/IStudent.cs` (open it and read the comments) and the instructor samples `SampleAda.cs` and `SampleLinus.cs` show finished code.
-
-Loop for each function:
-
-```
-dotnet test
-```
-
-Fix, test again. When something more is green:
-
-```
-dotnet format
-git add src/ClassWall.Core/Students/Ada_l.cs
-git commit -m "Implement GradeFor"
-git push
-```
-
-(Use your own file name. After the first push, plain `git push` is enough.) Push as often as you like: your PR updates by itself.
-
-The checks run again by themselves after every push (a minute or two), and `dotnet test` on your computer tells you the same thing sooner.
-
-Do not use files, the network, `Console`, threads or `while (true)`: your code runs in other people's browsers, and CI rejects it.
+### 9. Click Ready for review
 
 When **all your tests pass on your computer** (`dotnet test` and `dotnet format --verify-no-changes`), push, and then tell us you are done:
 
@@ -173,6 +173,7 @@ When **all your tests pass on your computer** (`dotnet test` and `dotnet format 
 3. Nothing else to click: you do not merge your own PR (you have no write access to the class repo; that is normal in open source). An automatic job, **Merge ready PRs**, merges it for you within about 6 hours (it runs around 00:17, 06:17, 12:17 and 18:17 UTC and can start a few minutes late). It merges your PR only if it is not a draft, both checks are green on your latest commit, and it changes only your own file. If you push again after clicking Ready for review, it merges once the checks are green again.
 4. A few minutes after the merge your box is on the wall (link in the README).
 5. Do the review below for **one classmate's PR**: that is part of the assignment. It does not block your merge.
+6. Submit the link of your PR on Google Classroom.
 
 ### Review a classmate's PR
 
