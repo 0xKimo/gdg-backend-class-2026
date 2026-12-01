@@ -1,7 +1,7 @@
 # Instructors own everything except the student folder.
 # In the main-branch ruleset, turn on "Require review from Code Owners": changes to workflows,
-# tests, the web app and the contract then need an instructor, while a student file only needs
-# one approval from anybody with write access (a classmate is fine).
+# tests, the web app and the contract then need an instructor, while a student file needs no
+# approval (the "Merge ready PRs" workflow merges it once its checks are green).
 *                                  @Trimbex
 
 # Students/ is deliberately left without an owner: the later, more specific rule wins and has no owner.
