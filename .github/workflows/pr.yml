@@ -67,7 +67,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout main (trusted: build files, tests, everything except the student file)
+      - name: Checkout main (trusted - build files, tests, everything except the student file)
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.base.sha }}
