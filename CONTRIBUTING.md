@@ -92,7 +92,10 @@ git switch -c feature/add-<username>
 code .
 ```
 
-`-c` means *create*. `code .` opens the folder in VS Code.
+`-c` means *create*: this makes the branch **and** moves you onto it. `code .` opens the folder in VS Code.
+
+> **Seen `git checkout -b` in a tutorial?** It does exactly the same thing: `git switch -c feature/add-<username>` ≡ `git checkout -b feature/add-<username>`. Either one works. We use `switch` because `checkout` does several unrelated jobs, while `switch` only changes branches.
+
 ✅ `git status` says `On branch feature/add-<username>`.
 
 ### 3. Make your file
