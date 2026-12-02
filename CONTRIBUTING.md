@@ -172,23 +172,11 @@ Check: base repository = `Trimbex/gdg-backend-class-2026`, base = `main`, compar
 Write a short title and one sentence about your page. Create it as a **draft**: if the green button says **Create pull request**, click the **▾** next to it and choose **Create draft pull request**. If it already says **Draft pull request**, just click it.
 GitHub pre-fills a short checklist in the description. Tick what applies and leave the rest.
 
-Two checks start automatically on every push. Click **Details** next to a check to see its phases, one line each, ✅ or ❌:
+Two checks start automatically on every push:
+- **guards**: did you change only your own file, and does the file name match your username?
+- **build-and-test**: does the code compile, and do all the tests pass?
 
-| Check | Phase | What it asks |
-|---|---|---|
-| **guards** | Scope guard | Did you change only your own file, and does the file name match your username? |
-| | Forbidden-API guard | Any `Console`, files, network, threads or `while (true)`? |
-| **build-and-test** | Build | Does your code compile? |
-| | Test 0 - your profile | Are `Name`, `GitHubUsername` and `Bio` filled in correctly? |
-| | Test 1 - Greet | |
-| | Test 2 - GradeFor | |
-| | Test 3 - FizzBuzz | |
-| | Test 4 - CountVowels | |
-| | Test 5 - WordCount | |
-| | Test 6 - EvenSorted | Each function has its own phase, so you see exactly which one is wrong. |
-| | Test 7 - your box on the wall | Does your page build with every function working? |
-
-Wait about a minute. If a phase is ❌, open it, read the message, fix that function, then `git add`, `git commit`, `git push` again. The PR updates by itself, and all phases run again.
+Wait about a minute. If one is ❌, click **Details**, read the red step, fix it, then `git add`, `git commit`, `git push` again. The PR updates by itself.
 ✅ Both checks are green.
 
 ### 7. Click Ready for review
@@ -220,7 +208,7 @@ Start with `git status`. Most common problems:
 | Build error *CS8981* | Class name must start with a capital letter: `Saif`, not `saif`. |
 | `git push` says *Permission denied* / 403 | You cloned the class repo, not your fork: `git remote set-url origin https://github.com/<username>/gdg-backend-class-2026.git` |
 | **guards** is red | Read its message: usually the file name or your username in the file. |
-| **build-and-test** is red | Open **Details** and find the red phase. *Build* = a compile error (the message has the line). *Test 1–6* = that function returns a wrong answer (the message shows the input, what you returned and what was expected). *Test 0* = your profile fields. Fix it, then `git add`, `git commit`, `git push` again. |
+| **build-and-test** is red | Open **Details** and read the red step. *Build* = a compile error (the message has the line). *Test* = a function returns a wrong answer: the test name tells you which one. Fix it, then `git add`, `git commit`, `git push` again. |
 | My PR isn't merged | Is it still a draft? Are both checks ✅? Then wait for the next run (every 6 hours). |
 
 <details><summary>More fixes</summary>
