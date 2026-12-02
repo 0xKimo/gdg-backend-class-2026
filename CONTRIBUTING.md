@@ -55,6 +55,10 @@ Skip this if you did it in class (lab step 0). Type the commands in **Git Bash**
    git credential-manager github list
    ```
 
+**What each part means:**
+- `git config` = change a Git setting. `--global` = apply it to **every** project on this laptop, so you only do it once. `user.name` and `user.email` are the settings; the text in quotes is the value.
+- `git credential-manager` = the helper that stores your GitHub login. `github login` = sign in. `github list` = show who is signed in.
+
 ---
 
 ## The 7 steps
@@ -79,6 +83,9 @@ git clone https://github.com/<username>/gdg-backend-class-2026.git
 cd gdg-backend-class-2026
 ```
 
+- `git clone <url>` = download a copy of that repository from GitHub into a new folder on your laptop.
+- `cd <folder>` = "change directory": go into that folder. Every later command must run inside it.
+
 **Why a branch?** A branch is a separate line of work that holds only *this* change.
 - `main` stays clean and always works. Your half-finished work never touches it.
 - Your pull request is built from the branch: "please merge my branch into `main`". Without a branch there is nothing to compare, so there is nothing to review.
@@ -92,7 +99,8 @@ git switch -c feature/add-<username>
 code .
 ```
 
-`-c` means *create*: this makes the branch **and** moves you onto it. `code .` opens the folder in VS Code.
+- `git switch <name>` = move onto a branch that already exists. `-c` means *create*: with it, `switch` makes the branch **and** moves you onto it (if the name already exists you get an error).
+- `code .` = open VS Code. The `.` means "this folder" (the one you are in).
 
 > **Seen `git checkout -b` in a tutorial?** It does exactly the same thing: `git switch -c feature/add-<username>` ≡ `git checkout -b feature/add-<username>`. Either one works. We use `switch` because `checkout` does several unrelated jobs, while `switch` only changes branches.
 
@@ -114,6 +122,8 @@ Your file name and class name come from your GitHub username: **capital first le
 cp src/ClassWall.Core/Students/_Template.cs src/ClassWall.Core/Students/Ada_l.cs
 ```
 
+`cp <from> <to>` = copy a file. The first path is the template, the second is the **new file you are creating** (use your own name there).
+
 Open your new file and:
 1. **Rename the class**: `public class _Template` → `public class Ada_l`. ⚠️ Skip this and the build fails (two classes with the same name).
 2. Fill in `Name`, `GitHubUsername` (your real username, e.g. `"ada-l"`) and `Bio`.
@@ -130,6 +140,9 @@ dotnet test                              # green = all six work
 dotnet run --project src/ClassWall.Web   # see your box at http://localhost:5216
 ```
 
+- `dotnet test` = run the project's tests. Each test calls your functions and compares the answer with the expected one.
+- `dotnet run` = start the program. `--project <path>` = which project to start (here, the website). Press **Ctrl + C** in the terminal to stop it.
+
 ✅ `dotnet test` ends with `Passed!`.
 
 ### 5. Push
@@ -145,8 +158,8 @@ git push -u origin feature/add-<username>
 
 - `<YourFile>` = the file from step 3 (for `ada-l` that is `Ada_l`). `<YourName>` = your first name.
 - `git add` = put this file in the **staging area** (also called the **index**, or "staged"): the waiting room for the next snapshot. Add only your own file.
-- `git commit -m` = take the snapshot of everything in the staging area, with a short message.
-- `git push -u origin <branch>` = upload your branch to your fork. `origin` is just the nickname Git gives the **remote** (the copy on GitHub). The `-u` is only needed the first time.
+- `git commit -m "text"` = take the snapshot of everything in the staging area. `-m` means *message*: the short note describing the change. (Without `-m`, Git opens a text editor and waits.)
+- `git push -u origin <branch>` = upload your branch to your fork. `origin` is just the nickname Git gives the **remote** (the copy on GitHub). `-u` (short for `--set-upstream`) = remember that this local branch belongs to that remote one, so next time `git push` alone is enough. `push` = upload your commits.
 
 **Same thing, different names** (so tutorials don't confuse you):
 
@@ -198,6 +211,21 @@ On the PR page scroll down to the grey box at the bottom (above the comment box)
 - Change **only your own file**. Anything else fails the checks.
 - No files, network, `Console`, threads or `while (true)`: your code runs in other people's browsers.
 
+## Flags and words used above
+
+| Word | Meaning |
+|---|---|
+| `--global` | Apply the setting to the whole laptop, not just one project. |
+| `-c` (in `git switch -c`) | **c**reate the branch, then move onto it. |
+| `-m` | The commit **m**essage, written inline. |
+| `-u` | Remember the remote branch for this local branch (`--set-upstream`). |
+| `--staged` | Talk about the staging area instead of your working files. |
+| `--amend` | Change the **last** commit instead of making a new one. |
+| `--project` | Choose which project `dotnet run` starts. |
+| `--wait` | The terminal waits until you close the file in VS Code. |
+| `.` | "This folder." `..` = the folder above. |
+| `<angle brackets>` | A placeholder: replace it with your own value, without the `<` `>`. |
+
 ## Stuck?
 
 Start with `git status`. Most common problems:
@@ -206,7 +234,9 @@ Start with `git status`. Most common problems:
 |---|---|
 | Build error *already contains a definition for '_Template'* | You didn't rename the class (step 3). |
 | Build error *CS8981* | Class name must start with a capital letter: `Saif`, not `saif`. |
-| `git push` says *Permission denied* / 403 | You cloned the class repo, not your fork: `git remote set-url origin https://github.com/<username>/gdg-backend-class-2026.git` |
+| `git push` says *Permission denied* / 403 | You cloned the class repo, not your fork: `git remote set-url origin https://github.com/<username>/gdg-backend-class-2026.git` (changes where `origin` points: back to your fork) |
+| `git push` says *could not read Password* | Git doesn't have your GitHub login yet. Run the sign-in step again (Windows: `git credential-manager github login`; Mac: `gh auth login` then `gh auth setup-git`). |
+| The checks say *Startup failure* and no steps run | Not your fault: tell an instructor. |
 | **guards** is red | Read its message: usually the file name or your username in the file. |
 | **build-and-test** is red | Open **Details** and read the red step. *Build* = a compile error (the message has the line). *Test* = a function returns a wrong answer: the test name tells you which one. Fix it, then `git add`, `git commit`, `git push` again. |
 | My PR isn't merged | Is it still a draft? Are both checks ✅? Then wait for the next run (every 6 hours). |
@@ -215,12 +245,12 @@ Start with `git status`. Most common problems:
 
 | Problem | Fix |
 |---|---|
-| `! [rejected] ... (fetch first)` | `git pull`, then `git push` |
-| Added the wrong file | `git restore --staged <file>` |
+| `! [rejected] ... (fetch first)` | `git pull` (download the new commits and merge them into yours), then `git push` |
+| Added the wrong file | `git restore --staged <file>` (un-stage it: take it back out of the staging area; your edits stay) |
 | Want the old version of a file back | `git restore <file>` (throws your edits away) |
-| Typo in the last commit message (not pushed) | `git commit --amend -m "Better message"` |
+| Typo in the last commit message (not pushed) | `git commit --amend -m "Better message"` (`--amend` replaces the last commit; `-m` is the new message) |
 | `dotnet` not found | Reopen Git Bash / VS Code; install the .NET SDK if still missing |
-| Stuck in Vim | Type `:q!` and Enter, then `git config --global core.editor "code --wait"` |
+| Stuck in Vim | Type `:q!` and Enter, then `git config --global core.editor "code --wait"` (makes Git use VS Code as its editor; `--wait` = Git waits until you close the file) |
 </details>
 
 Still stuck? Ask in the group chat with a screenshot of the error and of `git status`.
