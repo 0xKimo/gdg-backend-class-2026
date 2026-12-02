@@ -12,8 +12,31 @@ Click a box and you get that student's page, where anyone can try their code:
 
 ---
 
+## The big picture (read this first, 1 minute)
+
+You will do what developers do on a real team:
+
+```
+Trimbex/gdg-backend-class-2026   ← the class repo. You can READ it, but you can't write to it.
+        │  1. Fork
+        ▼
+<you>/gdg-backend-class-2026     ← your own copy on GitHub. You CAN write here.
+        │  2. Clone
+        ▼
+your laptop                      ← work here, on your own branch
+        │  5. Push
+        ▼
+your copy on GitHub
+        │  6. Pull request  ("please add my change to the class repo")
+        ▼
+Trimbex/gdg-backend-class-2026   ← checks run, then a bot merges it, and your box appears
+```
+
+---
+
 ## Before step 1: connect Git to GitHub (once per laptop)
 
+**Why:** Git needs to know who you are (it stamps your name on every commit), and GitHub needs to know it's really you before it accepts your push.
 Skip this if you did it in class (lab step 0). Type the commands in **Git Bash**.
 
 1. Have a free account on https://github.com. Remember the email you signed up with.
@@ -32,34 +55,50 @@ Skip this if you did it in class (lab step 0). Type the commands in **Git Bash**
    git credential-manager github list
    ```
 
+---
+
 ## The 7 steps
 
-Type the commands in **Git Bash**. `<username>` = your GitHub username (without `<` `>`).
+Type the commands in **Git Bash**. `<username>` = your GitHub username, without the `<` `>`.
 
 ### 1. Fork
 
+**What:** make your own copy of the class repo on GitHub.
+**Why:** you are not allowed to change the class repo directly (nobody is, except the instructors). A fork is your own copy, where you are allowed to change anything.
+
 Open https://github.com/Trimbex/gdg-backend-class-2026 → click **Fork** → **Create fork**.
-You now have your own copy: `github.com/<username>/gdg-backend-class-2026`.
+✅ You should now be on `github.com/<username>/gdg-backend-class-2026`.
 
 ### 2. Clone your fork and make a branch
+
+**What:** download your fork to your laptop, then start a new branch.
+**Why clone:** the code has to be on your laptop so you can edit and test it.
 
 ```
 git clone https://github.com/<username>/gdg-backend-class-2026.git
 cd gdg-backend-class-2026
+```
+
+**Why a branch?** A branch is a separate line of work that holds only *this* change.
+- `main` stays clean and always works. Your half-finished work never touches it.
+- Your pull request is built from the branch: "please merge my branch into `main`". Without a branch there is nothing to compare, so there is nothing to review.
+- If you mess up, you throw the branch away and start again, and `main` is untouched.
+- Real teams never commit straight to `main`. Every change gets its own branch.
+
+The name is up to you; the class convention is `feature/add-<username>` (what you are doing: add yourself).
+
+```
 git switch -c feature/add-<username>
 code .
 ```
 
-<details><summary>First time using Git on this laptop?</summary>
-
-```
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-git config --global core.editor "code --wait"
-```
-</details>
+`-c` means *create*. `code .` opens the folder in VS Code.
+✅ `git status` says `On branch feature/add-<username>`.
 
 ### 3. Make your file
+
+**What:** create your own file by copying the template.
+**Why:** each student owns exactly one file, so nobody can break anybody else's work. The checks reject a PR that touches anything else.
 
 Your file name and class name come from your GitHub username: **capital first letter**, `-` becomes `_`.
 
@@ -72,20 +111,28 @@ Your file name and class name come from your GitHub username: **capital first le
 cp src/ClassWall.Core/Students/_Template.cs src/ClassWall.Core/Students/Ada_l.cs
 ```
 
-Open your file and:
-1. **Rename the class**: `public class _Template` → `public class Ada_l`. ⚠️ Skip this and the build fails.
+Open your new file and:
+1. **Rename the class**: `public class _Template` → `public class Ada_l`. ⚠️ Skip this and the build fails (two classes with the same name).
 2. Fill in `Name`, `GitHubUsername` (your real username, e.g. `"ada-l"`) and `Bio`.
 
 ### 4. Write the six functions
 
+**What:** replace each `throw new NotImplementedException();` with real code.
+**Why:** these six functions are what visitors run on your page. They use what you learned in sessions 2–4.
+
 The rules for each function are in `src/ClassWall.Core/IStudent.cs`. Stuck? `SampleAda.cs` and `SampleLinus.cs` are finished examples.
 
 ```
-dotnet test                              # green = done
+dotnet test                              # green = all six work
 dotnet run --project src/ClassWall.Web   # see your box at http://localhost:5216
 ```
 
+✅ `dotnet test` ends with `Passed!`.
+
 ### 5. Push
+
+**What:** save your work as a commit, then upload it to your fork.
+**Why:** a commit is a snapshot of your file. Push copies it from your laptop to your fork on GitHub, which is where the pull request will read it from.
 
 ```
 git add src/ClassWall.Core/Students/Ada_l.cs
@@ -93,16 +140,35 @@ git commit -m "Add Ada to the class wall"
 git push -u origin feature/add-<username>
 ```
 
+- `git add` = put this file in the next snapshot. Add only your own file.
+- `git commit -m` = take the snapshot, with a short message.
+- `git push -u origin <branch>` = upload your branch to your fork (`origin`). The `-u` is only needed the first time.
+
+✅ Push prints a link like `Create a pull request for 'feature/add-<username>'`.
+
 ### 6. Open a draft pull request
 
-On your fork, click **Compare & pull request**. Check: base repository = `Trimbex/gdg-backend-class-2026`, base = `main`.
-Write a short title and one sentence about your page, then choose **Create draft pull request**.
+**What:** ask for your branch to be merged into the class repo.
+**Why:** a pull request (PR) is how every team proposes a change: it shows what changed, runs automatic checks, and lets others comment before anything is merged.
+**Why a *draft*:** a draft says "work in progress". The checks run, but nothing can be merged yet, so you can fix mistakes safely.
 
-Two checks start automatically on every push: **guards** and **build-and-test**. Keep pushing fixes until both are ✅.
+On your fork's page click **Compare & pull request**.
+Check: base repository = `Trimbex/gdg-backend-class-2026`, base = `main`, compare = your branch.
+Write a short title and one sentence about your page. Click the **▾** next to the green button → **Create draft pull request**.
+
+Two checks start automatically on every push:
+- **guards**: did you change only your own file, and does the file name match your username?
+- **build-and-test**: does the code compile, and do all the tests pass?
+
+Wait about a minute. If one is ❌, click **Details**, read the red step, fix it, then `git add`, `git commit`, `git push` again. The PR updates by itself.
+✅ Both checks are green.
 
 ### 7. Click Ready for review
 
-When both checks are ✅, click **Ready for review**. That's it: your PR is merged automatically within about 6 hours and your box appears on the wall.
+**What:** turn the draft into a real PR.
+**Why:** this tells the merge bot "I'm finished". It only merges PRs that are not drafts and have two green checks.
+
+On the PR page click **Ready for review**. That's it: your PR is merged automatically within about 6 hours, the wall rebuilds, and your box appears.
 
 ---
 
