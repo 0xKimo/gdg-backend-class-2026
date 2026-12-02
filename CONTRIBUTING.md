@@ -135,7 +135,7 @@ dotnet run --project src/ClassWall.Web   # see your box at http://localhost:5216
 ### 5. Push
 
 **What:** save your work as a commit, then upload it to your fork.
-**Why:** a commit is a snapshot of your file. Push copies it from your laptop to your fork on GitHub, which is where the pull request will read it from.
+**Why:** a commit is a snapshot of your file (you will also hear "revision" or just "commit"). Push copies it from your laptop to your fork on GitHub, which is where the pull request will read it from.
 
 ```
 git add src/ClassWall.Core/Students/<YourFile>.cs
@@ -144,9 +144,20 @@ git push -u origin feature/add-<username>
 ```
 
 - `<YourFile>` = the file from step 3 (for `ada-l` that is `Ada_l`). `<YourName>` = your first name.
-- `git add` = put this file in the next snapshot. Add only your own file.
-- `git commit -m` = take the snapshot, with a short message.
-- `git push -u origin <branch>` = upload your branch to your fork (`origin`). The `-u` is only needed the first time.
+- `git add` = put this file in the **staging area** (also called the **index**, or "staged"): the waiting room for the next snapshot. Add only your own file.
+- `git commit -m` = take the snapshot of everything in the staging area, with a short message.
+- `git push -u origin <branch>` = upload your branch to your fork. `origin` is just the nickname Git gives the **remote** (the copy on GitHub). The `-u` is only needed the first time.
+
+**Same thing, different names** (so tutorials don't confuse you):
+
+| We say | You may also see |
+|---|---|
+| staging area | index, "staged" |
+| commit | snapshot, revision |
+| remote / `origin` | the GitHub copy, upstream (for the class repo) |
+| pull request (PR) | merge request (GitLab calls it that) |
+| `git switch -c` | `git checkout -b` |
+| `git restore` | `git checkout -- <file>` (older Git) |
 
 ✅ Push prints a link like `Create a pull request for 'feature/add-<username>'`.
 
