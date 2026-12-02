@@ -93,6 +93,37 @@ jobs:
       - name: Build
         working-directory: trusted
         run: dotnet build ClassWall.slnx --no-restore
-      - name: Test
+      # One phase per function, so a student sees at a glance which function is red.
+      # "if: !cancelled()" makes every phase run even when an earlier one failed.
+      - name: Test 0 - your profile (Name, GitHubUsername, Bio)
+        if: ${{ !cancelled() }}
         working-directory: trusted
-        run: dotnet test ClassWall.slnx --no-build
+        run: dotnet test ClassWall.slnx --no-build --filter "FullyQualifiedName~ProfileTests"
+      - name: Test 1 - Greet
+        if: ${{ !cancelled() }}
+        working-directory: trusted
+        run: dotnet test ClassWall.slnx --no-build --filter "FullyQualifiedName~FunctionTests.Greet_"
+      - name: Test 2 - GradeFor
+        if: ${{ !cancelled() }}
+        working-directory: trusted
+        run: dotnet test ClassWall.slnx --no-build --filter "FullyQualifiedName~FunctionTests.GradeFor_"
+      - name: Test 3 - FizzBuzz
+        if: ${{ !cancelled() }}
+        working-directory: trusted
+        run: dotnet test ClassWall.slnx --no-build --filter "FullyQualifiedName~FunctionTests.FizzBuzz_"
+      - name: Test 4 - CountVowels
+        if: ${{ !cancelled() }}
+        working-directory: trusted
+        run: dotnet test ClassWall.slnx --no-build --filter "FullyQualifiedName~FunctionTests.CountVowels_"
+      - name: Test 5 - WordCount
+        if: ${{ !cancelled() }}
+        working-directory: trusted
+        run: dotnet test ClassWall.slnx --no-build --filter "FullyQualifiedName~FunctionTests.WordCount_"
+      - name: Test 6 - EvenSorted
+        if: ${{ !cancelled() }}
+        working-directory: trusted
+        run: dotnet test ClassWall.slnx --no-build --filter "FullyQualifiedName~FunctionTests.EvenSorted_"
+      - name: Test 7 - your box on the wall (and everything else)
+        if: ${{ !cancelled() }}
+        working-directory: trusted
+        run: dotnet test ClassWall.slnx --no-build --filter "FullyQualifiedName!~FunctionTests&FullyQualifiedName!~ProfileTests"
