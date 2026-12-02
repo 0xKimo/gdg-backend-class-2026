@@ -39,15 +39,14 @@ Read **[CONTRIBUTING.md](CONTRIBUTING.md)**: it has every command, copy-paste re
 | Check | What it verifies |
 |---|---|
 | `guards` | exactly one file changed, in `Students/`; file name = class name = your username; `GitHubUsername` = PR author; no forbidden APIs |
-| `build-and-test` | `dotnet build -warnaserror`, `dotnet format --verify-no-changes`, `dotnet test` (each test run has a time limit to catch infinite loops) |
+| `build-and-test` | `dotnet build` (it must compile) and `dotnet test` (every test must pass; each test run has a time limit to catch infinite loops). Like LeetCode: right answers = green. Warnings and code style never fail the check. |
 
-`pr.yml` runs on `pull_request_target`, so the checks always run with the workflow and scripts taken from `main`: changing them in a PR has no effect (see "Security notes"). The guards are skipped for instructors: the repo owner (`Trimbex`) and anyone listed in the repository variable `INSTRUCTORS`. Build, format and tests always run.
+`pr.yml` runs on `pull_request_target`, so the checks always run with the workflow and scripts taken from `main`: changing them in a PR has no effect (see "Security notes"). The guards are skipped for instructors: the repo owner (`Trimbex`) and anyone listed in the repository variable `INSTRUCTORS`. Build and tests always run.
 
 Run it all locally:
 
 ```
-dotnet build -warnaserror
-dotnet format --verify-no-changes
+dotnet build
 dotnet test
 dotnet run --project src/ClassWall.Web
 ```

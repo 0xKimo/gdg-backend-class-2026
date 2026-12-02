@@ -88,7 +88,6 @@ dotnet run --project src/ClassWall.Web   # see your box at http://localhost:5216
 ### 5. Push
 
 ```
-dotnet format
 git add src/ClassWall.Core/Students/Ada_l.cs
 git commit -m "Add Ada to the class wall"
 git push -u origin feature/add-<username>
@@ -127,7 +126,7 @@ Start with `git status`. Most common problems:
 | Build error *CS8981* | Class name must start with a capital letter: `Saif`, not `saif`. |
 | `git push` says *Permission denied* / 403 | You cloned the class repo, not your fork: `git remote set-url origin https://github.com/<username>/gdg-backend-class-2026.git` |
 | **guards** is red | Read its message: usually the file name or your username in the file. |
-| **build-and-test** red on "Format" | Run `dotnet format`, commit, push. |
+| **build-and-test** is red | Open **Details** and read the red step. *Build* = a compile error (the message has the line). *Test* = a function returns a wrong answer: the test name tells you which one. Fix it, then `git add`, `git commit`, `git push` again. |
 | My PR isn't merged | Is it still a draft? Are both checks ✅? Then wait for the next run (every 6 hours). |
 
 <details><summary>More fixes</summary>

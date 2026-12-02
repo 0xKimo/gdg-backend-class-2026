@@ -88,12 +88,11 @@ jobs:
       - name: Restore
         working-directory: trusted
         run: dotnet restore ClassWall.slnx
-      - name: Build (warnings are errors)
+      # Like LeetCode: if it compiles and every test passes, the solution is correct and the check is green.
+      # Warnings and code style do NOT fail the check (beginners are not told to look for them).
+      - name: Build
         working-directory: trusted
-        run: dotnet build ClassWall.slnx --no-restore -warnaserror
-      - name: Format check (fix locally with "dotnet format")
-        working-directory: trusted
-        run: dotnet format ClassWall.slnx --no-restore --verify-no-changes
+        run: dotnet build ClassWall.slnx --no-restore
       - name: Test
         working-directory: trusted
         run: dotnet test ClassWall.slnx --no-build

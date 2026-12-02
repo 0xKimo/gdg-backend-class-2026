@@ -1,4 +1,4 @@
-# Used by `dotnet format` (the CI "format" check). Run `dotnet format` before you commit.
+# Editor settings (indent, line endings). `dotnet format` can apply them, but CI does not require it.
 root = true
 
 [*]
