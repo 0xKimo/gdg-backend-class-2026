@@ -12,6 +12,26 @@ Click a box and you get that student's page, where anyone can try their code:
 
 ---
 
+## Before step 1: connect Git to GitHub (once per laptop)
+
+Skip this if you did it in class (lab step 0). Type the commands in **Git Bash**.
+
+1. Have a free account on https://github.com. Remember the email you signed up with.
+2. Tell Git who you are (use the **same email as your GitHub account**; these commands print nothing):
+   ```
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   ```
+3. Sign in to GitHub from Git:
+   ```
+   git credential-manager github login
+   ```
+   A window opens: choose **Sign in with your browser**, then click **Authorize** in the browser.
+4. Check it worked. This prints your GitHub username:
+   ```
+   git credential-manager github list
+   ```
+
 ## The 7 steps
 
 Type the commands in **Git Bash**. `<username>` = your GitHub username (without `<` `>`).
