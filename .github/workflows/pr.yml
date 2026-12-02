@@ -9,6 +9,14 @@ name: PR checks
 #   - It runs automatically on every push from a fork (no "Approve and run" click).
 # Safety: the student's code is checked out with a read-only token (contents: read, persist-credentials: false),
 # the repo has no secrets, and nothing is cached. The guard scripts are run from the trusted main checkout.
+#
+# Since 2 Dec 2026 actions/checkout refuses to fetch fork code inside a pull_request_target workflow unless the
+# step sets "allow-unsafe-pr-checkout: true". We set it on purpose, and ONLY on the two steps that fetch the PR,
+# because the risks it warns about are closed here:
+#   - the token is read-only and the repo has no secrets (nothing to steal);
+#   - guards only READS the PR (diff + grep), it never builds or runs it;
+#   - build-and-test builds MAIN's files (trusted/) and copies in only the student's Students/*.cs files, so a PR
+#     cannot change the build, the tests, the workflow or any project file that runs on the runner.
 on:
   pull_request_target:
     branches: [main]
@@ -46,6 +54,7 @@ jobs:
           path: pr
           fetch-depth: 0
           persist-credentials: false
+          allow-unsafe-pr-checkout: true   # read-only use, see the header comment
       - name: Scope guard (one file, your file, your username)
         working-directory: pr
         run: bash ../trusted/.github/scripts/check-scope.sh "$PR_AUTHOR" "$BASE_REF"
@@ -58,19 +67,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout the pull request
+      - name: Checkout main (trusted: build files, tests, everything except the student file)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Checkout the pull request (only to copy the student file out of it)
         uses: actions/checkout@v4
         with:
           ref: refs/pull/${{ github.event.pull_request.number }}/head
+          path: pr
           persist-credentials: false
+          allow-unsafe-pr-checkout: true   # we copy ONE folder of .cs files from it, see the header comment
+      - name: Copy only the student's .cs files into the trusted tree
+        run: cp pr/src/ClassWall.Core/Students/*.cs trusted/src/ClassWall.Core/Students/
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
       - name: Restore
+        working-directory: trusted
         run: dotnet restore ClassWall.slnx
       - name: Build (warnings are errors)
+        working-directory: trusted
         run: dotnet build ClassWall.slnx --no-restore -warnaserror
       - name: Format check (fix locally with "dotnet format")
+        working-directory: trusted
         run: dotnet format ClassWall.slnx --no-restore --verify-no-changes
       - name: Test
+        working-directory: trusted
         run: dotnet test ClassWall.slnx --no-build
