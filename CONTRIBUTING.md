@@ -135,11 +135,12 @@ dotnet run --project src/ClassWall.Web   # see your box at http://localhost:5216
 **Why:** a commit is a snapshot of your file. Push copies it from your laptop to your fork on GitHub, which is where the pull request will read it from.
 
 ```
-git add src/ClassWall.Core/Students/Ada_l.cs
-git commit -m "Add Ada to the class wall"
+git add src/ClassWall.Core/Students/<YourFile>.cs
+git commit -m "Add <YourName> to the class wall"
 git push -u origin feature/add-<username>
 ```
 
+- `<YourFile>` = the file from step 3 (for `ada-l` that is `Ada_l`). `<YourName>` = your first name.
 - `git add` = put this file in the next snapshot. Add only your own file.
 - `git commit -m` = take the snapshot, with a short message.
 - `git push -u origin <branch>` = upload your branch to your fork (`origin`). The `-u` is only needed the first time.
@@ -154,7 +155,8 @@ git push -u origin feature/add-<username>
 
 On your fork's page click **Compare & pull request**.
 Check: base repository = `Trimbex/gdg-backend-class-2026`, base = `main`, compare = your branch.
-Write a short title and one sentence about your page. Click the **▾** next to the green button → **Create draft pull request**.
+Write a short title and one sentence about your page. Create it as a **draft**: if the green button says **Create pull request**, click the **▾** next to it and choose **Create draft pull request**. If it already says **Draft pull request**, just click it.
+GitHub pre-fills a short checklist in the description. Tick what applies and leave the rest.
 
 Two checks start automatically on every push. Click **Details** next to a check to see its phases, one line each, ✅ or ❌:
 
@@ -180,7 +182,7 @@ Wait about a minute. If a phase is ❌, open it, read the message, fix that func
 **What:** turn the draft into a real PR.
 **Why:** this tells the merge bot "I'm finished". It only merges PRs that are not drafts and have two green checks.
 
-On the PR page click **Ready for review**. That's it: your PR is merged automatically within about 6 hours, the wall rebuilds, and your box appears.
+On the PR page scroll down to the grey box at the bottom (above the comment box) and click **Ready for review**. That's it: your PR is merged automatically within about 6 hours, the wall rebuilds, and your box appears.
 
 ---
 
